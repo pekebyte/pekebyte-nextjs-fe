@@ -2,6 +2,7 @@ const es = {
   nav: {
     home: 'Inicio',
     about: 'Sobre mí',
+    audit: 'Auditoría',
     portfolio: 'Portafolio',
     tutorials: 'Tutoriales',
     contact: 'Contacto',
@@ -18,6 +19,60 @@ const es = {
     wordpressDesc: 'Plugins, temas y arquitecturas headless con Next.js para clientes internacionales.',
     availableNow: 'Disponible ahora',
     availableDesc: 'Abierto a proyectos freelance y colaboraciones con agencias.',
+  },
+  audit: {
+    h1: 'Auditoría técnica para sitios Shopify y WordPress',
+    sub: 'Precio fijo, cinco días laborables y una lista de lo que hay que arreglar primero.',
+    intro:
+      'Una auditoría debería terminar en algo que puedas ejecutar, no en un PDF de 60 páginas. Reviso tu sitio, ordeno lo que encuentro por impacto y esfuerzo, y te digo por dónde empezar.',
+    lookTitle: 'Qué reviso',
+    looks: [
+      {
+        title: 'Rendimiento',
+        text: 'Core Web Vitals, peso de página, scripts de terceros e imágenes.',
+      },
+      {
+        title: 'SEO técnico',
+        text: 'Indexación, metadatos, datos estructurados y redirecciones.',
+      },
+      {
+        title: 'Código y configuración',
+        text: 'Estructura del tema (Liquid en Shopify; tema, plugins y hosting en WordPress) y las apps o plugins que podrías quitar.',
+      },
+      {
+        title: 'Seguridad y seguimiento',
+        text: 'Revisión básica de seguridad, más la configuración de analítica y consentimiento de cookies.',
+      },
+      {
+        title: 'Accesibilidad',
+        text: 'Un repaso rápido de los principales problemas de accesibilidad.',
+      },
+      {
+        title: 'Oportunidades de IA',
+        text: 'Una página sobre dónde podría ayudar de verdad la IA a tu sitio, si es que puede.',
+      },
+    ],
+    getsTitle: 'Qué recibes',
+    gets: [
+      'Un informe en PDF con los hallazgos ordenados por impacto y esfuerzo',
+      'Una lista de mejoras rápidas para tu primera semana',
+      'Una hoja de ruta por fases para el resto',
+      'Una llamada de 30 minutos para repasarlo',
+    ],
+    howTitle: 'Cómo funciona',
+    steps: [
+      'Me envías la URL del sitio y acceso de solo lectura (solo con la URL también vale, con una auditoría más ligera).',
+      'Audito el sitio durante cuatro días.',
+      'El quinto día recibes el informe y la llamada.',
+    ],
+    priceTitle: 'Precio',
+    price: '490 €',
+    priceNote: 'Precio fijo. Los arreglos no están incluidos; los presupuesto aparte.',
+    creditNote:
+      'Si me contratas para los arreglos en los 30 días siguientes, el importe de la auditoría se descuenta.',
+    proof:
+      'Lo hice para OncologyNexus, una plataforma de contenido médico, y terminó en una hoja de ruta de despliegue por fases.',
+    ctaLabel: 'Solicitar una auditoría',
   },
   about: {
     title: 'Sobre mí',

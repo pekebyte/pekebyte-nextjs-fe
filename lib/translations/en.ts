@@ -2,6 +2,7 @@ const en = {
   nav: {
     home: 'Home',
     about: 'About',
+    audit: 'Audit',
     portfolio: 'Portfolio',
     tutorials: 'Tutorials',
     contact: 'Contact',
@@ -18,6 +19,60 @@ const en = {
     wordpressDesc: 'Plugins, themes, and headless architectures with Next.js for international clients.',
     availableNow: 'Available Now',
     availableDesc: 'Open to freelance projects and agency collaborations.',
+  },
+  audit: {
+    h1: 'Technical audit for Shopify and WordPress sites',
+    sub: 'Fixed price, five business days, and a list of what to fix first.',
+    intro:
+      'A site audit should end with something you can act on, not a 60-page PDF. I review your site, rank what I find by impact and effort, and tell you where to start.',
+    lookTitle: 'What I look at',
+    looks: [
+      {
+        title: 'Performance',
+        text: 'Core Web Vitals, page weight, third-party scripts and images.',
+      },
+      {
+        title: 'Technical SEO',
+        text: 'Indexing, metadata, structured data and redirects.',
+      },
+      {
+        title: 'Code and setup',
+        text: 'Theme structure (Liquid for Shopify; theme, plugins and hosting for WordPress), and the apps or plugins you could drop.',
+      },
+      {
+        title: 'Security and tracking',
+        text: 'Basic security checks, plus analytics and cookie consent setup.',
+      },
+      {
+        title: 'Accessibility',
+        text: 'A quick scan of the main accessibility issues.',
+      },
+      {
+        title: 'AI opportunities',
+        text: 'One page on where AI could realistically help your site, if it could at all.',
+      },
+    ],
+    getsTitle: 'What you get',
+    gets: [
+      'A PDF report with findings ranked by impact and effort',
+      'A quick-wins list for your first week',
+      'A phased roadmap for the rest',
+      'A 30-minute call to walk through it',
+    ],
+    howTitle: 'How it works',
+    steps: [
+      'You send the site URL and view-only access (the URL alone works too, with a lighter audit).',
+      'I audit the site over four days.',
+      'You get the report and the call on day five.',
+    ],
+    priceTitle: 'Price',
+    price: '€490',
+    priceNote: 'Fixed price. Fixes are not included; I quote those separately.',
+    creditNote:
+      'If you hire me for the fixes within 30 days, the audit fee is credited.',
+    proof:
+      "I've done this for OncologyNexus, a medical content platform, where the audit ended in a phased rollout roadmap.",
+    ctaLabel: 'Request an audit',
   },
   about: {
     title: 'About Me',
