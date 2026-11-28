@@ -16,13 +16,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const isEs = locale === 'es';
 
-  const title = isEs ? "Portafolio — Pedro Molina, Desarrollador Shopify & WordPress" : "Portfolio — Pedro Molina, Shopify & WordPress Developer";
+  const title = isEs ? "Portfolio — Pekebyte, WordPress y React" : "Portfolio — Pekebyte, WordPress & React Engineering";
   const description = isEs
-    ? "Proyectos destacados de Pedro Molina: apps de Shopify con integración de IA, sitios headless en WordPress y desarrollo full stack para clientes internacionales."
-    : "Featured projects by Pedro Molina: AI-integrated Shopify apps, headless WordPress builds, and full stack development for international clients.";
+    ? "Proyectos de Pedro Molina: plataformas WordPress y headless, React, APIs y desarrollo full-stack para clientes internacionales, además de apps Shopify con IA."
+    : "Projects by Pedro Molina: WordPress and headless platforms, React, APIs and full-stack development for international clients, alongside AI-integrated Shopify apps.";
   const keywords = isEs
-  ? "portafolio Shopify, portafolio WordPress, apps con IA, proyectos full stack, WordPress headless"
-  : "Shopify portfolio, WordPress portfolio, AI apps, full stack projects, headless WordPress";
+  ? "portfolio WordPress, React, APIs, proyectos full stack, WordPress headless, Shopify"
+  : "WordPress portfolio, React, APIs, full stack projects, headless WordPress, Shopify";
   const ogImageUrl = isEs ? "/metadata/portafolio.jpg" : "/metadata/portfolio.jpeg";
 
   return {

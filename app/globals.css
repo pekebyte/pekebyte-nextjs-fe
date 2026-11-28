@@ -1,3 +1,8 @@
+/* tastemaker: Editorial Index; technical; home/audit; existing brand palette (no seed).
+ * arc: promise -> services -> audit/contact; nav N1; hero centered single-column; footer none.
+ * contrast: light primary/on-primary 6.16, dark 8.58; full matrix checked.
+ * critique (subjective): ShowTell4 Phil4 Hier5 Spec4 Restr5 Var4 ColorHarm4 MoodTone4 Type4 Spatial4 Pref4.
+ */
 @config "../tailwind.config.ts";
 @import "tailwindcss";
 
@@ -13,16 +18,16 @@
     --popover: 0 0% 100%;
     --popover-foreground: 180 7% 19%;
 
-    --primary: 205 60% 50%;
+    --primary: 205 65% 36%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 206 33% 90%;
     --secondary-foreground: 180 7% 19%;
 
     --muted: 206 33% 95%;
-    --muted-foreground: 205 15% 45%;
+    --muted-foreground: 205 15% 39%;
 
-    --accent: 205 80% 60%;
+    --accent: 205 65% 38%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -30,7 +35,7 @@
 
     --border: 205 20% 88%;
     --input: 205 20% 88%;
-    --ring: 205 60% 50%;
+    --ring: 205 65% 36%;
 
     --radius: 0.75rem;
 
@@ -57,8 +62,8 @@
     --popover: 210 25% 10%;
     --popover-foreground: 206 33% 90%;
 
-    --primary: 205 70% 55%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 205 75% 68%;
+    --primary-foreground: 210 25% 8%;
 
     --secondary: 210 25% 18%;
     --secondary-foreground: 206 33% 90%;
@@ -66,15 +71,15 @@
     --muted: 210 25% 15%;
     --muted-foreground: 205 20% 65%;
 
-    --accent: 205 80% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 205 75% 68%;
+    --accent-foreground: 210 25% 8%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 210 25% 20%;
     --input: 210 25% 20%;
-    --ring: 205 70% 55%;
+    --ring: 205 75% 68%;
 
     --gradient-hero: linear-gradient(135deg, hsl(205 70% 55% / 0.15), hsl(205 80% 60% / 0.15));
     --gradient-card: linear-gradient(135deg, hsl(210 25% 12%), hsl(210 25% 15%));
@@ -97,11 +102,11 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
   }
 
   code, pre {
-    font-family: 'Fira Code', monospace;
+    font-family: var(--font-fira), monospace;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -159,4 +164,70 @@
     margin-left: 1.5rem;
     margin: 1rem 0;
   }
+}
+/* Pekebyte visual refinements: reuse the existing identity and component stack. */
+@layer base {
+  html { scroll-padding-top: 6rem; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  h1, h2, h3 { text-wrap: balance; }
+  a, button { touch-action: manipulation; }
+  a:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+}
+
+@layer components {
+  .site-shell { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+  .home-hero { padding-block: 8rem 6rem; }
+  .home-title { margin-inline: auto; max-width: 22ch; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.12; letter-spacing: -0.045em; }
+  .section-label { color: hsl(var(--primary)); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
+  .service-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1.5rem; border-top: 1px solid hsl(var(--border)); padding-block: 2rem; }
+  .service-row:first-child { padding-top: 0; border-top: 0; }
+  .service-row:last-child { padding-bottom: 0; }
+  .service-number { padding-top: 0.25rem; color: hsl(var(--muted-foreground)); font-family: var(--font-fira), monospace; font-size: 0.8125rem; }
+  .service-link { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; transition: color 150ms ease-out; }
+  .service-link svg { margin-top: 0.25rem; }
+  .case-reference { container-type: inline-size; position: relative; padding: 2rem; border-top: 3px solid hsl(var(--primary)); background: hsl(var(--muted) / 0.6); box-shadow: none; }
+  .case-steps { margin-top: 1.75rem; display: grid; gap: 0; }
+  .case-steps li { display: flex; align-items: center; gap: 1rem; position: relative; min-height: 3.25rem; font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
+  .case-steps li:not(:last-child)::after { content: ''; position: absolute; width: 1px; top: calc(50% + 1rem); bottom: calc(-50% + 1rem); left: 1rem; background: hsl(var(--border)); }
+  .case-step-marker { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border: 1px solid hsl(var(--border)); border-radius: 50%; background: hsl(var(--background)); color: hsl(var(--primary)); font-family: var(--font-fira), monospace; font-size: 0.6875rem; }
+  .audit-entry { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding: 3rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--muted) / 0.6); }
+  .design-reveal { animation: pekebyte-reveal 240ms ease-out both; }
+  .skip-link { position: fixed; z-index: 110; top: 1rem; left: 1rem; padding: 0.75rem 1rem; background: hsl(var(--foreground)); color: hsl(var(--background)); border-radius: var(--radius); transform: translateY(-200%); }
+  .skip-link:focus { transform: none; }
+}
+
+@keyframes pekebyte-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-link:hover { color: hsl(var(--primary)); }
+}
+
+@media (max-width: 63.99rem) {
+  .home-hero { padding-block: 7rem 4rem; }
+  .audit-entry { flex-direction: column; align-items: stretch; padding: 2rem; }
+}
+
+@media (max-width: 39.99rem) {
+  .site-shell { width: calc(100% - 2.5rem); }
+  .home-hero { padding-block: 6.5rem 3.5rem; }
+  .home-title { font-size: clamp(2.25rem, 9.5vw, 3rem); }
+  .case-reference { padding: 1.5rem; }
+  .service-row { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.75rem; }
+  .audit-entry { padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  nav { background: hsl(var(--background)); backdrop-filter: none; }
+}
+
+@container (min-width: 36rem) {
+  .case-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+  .case-steps li::after { display: none; }
 }

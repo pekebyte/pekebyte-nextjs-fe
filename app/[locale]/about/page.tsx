@@ -16,13 +16,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const isEs = locale === 'es';
 
-  const title = isEs ? "Sobre Pedro Molina — Desarrollador Full Stack, WordPress & Shopify" : "About Pedro Molina — Full Stack Developer, WordPress & Shopify";
+  const title = isEs ? "Sobre Pedro Molina — Desarrollo WordPress y React" : "About Pedro Molina — WordPress & React Engineering";
   const description = isEs
-    ? "Desarrollador full stack senior con más de 10 años de experiencia construyendo plugins de WordPress, arquitecturas headless y apps de Shopify con integración de IA para clientes internacionales."
-    : "Senior full-stack developer with 10+ years of experience building WordPress plugins, headless architectures, and AI-integrated Shopify apps for international clients.";
+    ? "Desarrollador full-stack sénior con más de 10 años en PHP y WordPress, experiencia en React, APIs, mantenimiento de plataformas y liderazgo técnico para clientes internacionales."
+    : "Senior full-stack developer with 10+ years in PHP and WordPress, plus React, APIs, ongoing platform development and technical leadership for international clients.";
   const keywords = isEs
-    ? "desarrollador full stack, plugins WordPress, apps Shopify, integración de IA, arquitectura headless"
-    : "full stack developer, WordPress plugins, Shopify apps, AI integration, headless architecture";
+    ? "desarrollador full stack, WordPress, React, APIs, mantenimiento, liderazgo técnico, arquitectura headless"
+    : "full stack developer, WordPress, React, APIs, platform maintenance, technical leadership, headless architecture";
   const ogImageUrl = isEs ? "/metadata/about.jpg" : "/metadata/aboutme.jpeg";
 
   return {
@@ -53,7 +53,7 @@ const About = async ({ params }: Props) => {
 
           <div className="prose prose-lg max-w-none animate-fade-in-up">
             <Card className="p-8 mb-8 bg-[var(--gradient-card)]">
-              <div className="flex items-start gap-6">
+              <div className="flex flex-col sm:flex-row items-start gap-6">
                 <div className="h-24 w-24 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
                   <Code2 className="h-12 w-12 text-primary" />
                 </div>
@@ -78,8 +78,8 @@ const About = async ({ params }: Props) => {
                   <li>• <strong>{t.about.frontend}:</strong> React, TypeScript, Next.js, Tailwind CSS</li>
                   <li>• <strong>{t.about.backend}:</strong> Node.js, Express, Laravel, PHP</li>
                   <li>• <strong>{t.about.databases}:</strong> PostgreSQL, MongoDB, MySQL</li>
-                  <li>• <strong>{t.about.devops}:</strong> Git, GitHub, AWS, DigitalOcean</li>
-                  <li>• <strong>{t.about.other}:</strong> WordPress (custom themes & plugins), Shopify (apps with React + Remix)</li>
+                  <li>• <strong>{t.about.devops}:</strong> Git, GitHub, {t.about.awsBasic}, DigitalOcean</li>
+                  <li>• <strong>{t.about.other}:</strong> {t.about.otherTechnologies}</li>
                 </ul>
               </Card>
 
@@ -102,11 +102,9 @@ const About = async ({ params }: Props) => {
               <h3 className="text-2xl font-bold mb-4">{t.about.philosophy}</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
                 {t.about.philosophyText}<br /><br />
-                {locale === 'es' ? (
-                  <>Si tienes un proyecto de WordPress o Shopify que necesita IA bien integrada, <Link href={getLocalizedPath("/contact", locale)}><u>hablemos</u></Link>.</>
-                ) : (
-                  <>If you have a WordPress or Shopify project that needs well-integrated AI, <Link href={getLocalizedPath("/contact", locale)}><u>let&apos;s talk</u></Link>.</>
-                )}
+                <Link href={getLocalizedPath("/contact", locale)} className="underline underline-offset-4">
+                  {t.about.philosophyCta}
+                </Link>
               </p>
             </Card>
 

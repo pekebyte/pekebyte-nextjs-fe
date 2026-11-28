@@ -9,6 +9,7 @@ import Navigation from "@/components/Navigation";
 import Analytics from "@/components/Analytics";
 import CookieConsent from "@/components/CookieConsent";
 import { locales, SITE_URL } from '@/lib/i18n'
+import { getTranslations } from '@/lib/translations';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -36,10 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: "Pekebyte - Full Stack Developer",
+    title: isEs ? "Pekebyte | Desarrollo sénior WordPress y React" : "Pekebyte | Senior WordPress & React Engineering",
     description: isEs
-      ? "Portafolio y tutoriales de desarrollo web"
-      : "Web development portfolio and tutorials",
+      ? "Desarrollo, mantenimiento y liderazgo técnico de plataformas WordPress y React."
+      : "WordPress and React engineering, ongoing platform development and technical leadership.",
   };
 }
 
@@ -70,8 +71,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         <TooltipProvider>
           <Toaster />
           <Sonner />
+          <a href="#main-content" className="skip-link">{getTranslations(lang).nav.skipToContent}</a>
           <Navigation locale={lang} />
-          {children}
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Analytics />
           <CookieConsent locale={lang} />
         </TooltipProvider>
