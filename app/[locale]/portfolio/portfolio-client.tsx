@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import OncologyReference from "@/components/OncologyReference";
 import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -37,9 +36,6 @@ export default function PortfolioClient({
   locale: Locale;
 }) {
     const t = getTranslations(locale);
-    const oncology = items.find((item) =>
-        /oncology[\s-]*nexus/i.test(item.title.rendered) || /oncology[\s-]*nexus/i.test(item.slug)
-    );
     const selectedCategory = categorySlug || t.portfolio.all;
     const mediaMap = new Map(media.map(m => [m.id, m]));
 
@@ -50,12 +46,6 @@ export default function PortfolioClient({
                 <p className="text-xl text-muted-foreground mb-12 animate-fade-in-up">
                     {t.portfolio.subtitle}
                 </p>
-
-                {oncology && (
-                    <div className="mb-8">
-                        <OncologyReference locale={locale} projectPath={`/portfolio/${oncology.slug}`} />
-                    </div>
-                )}
 
                 <div className="flex flex-wrap gap-2 mb-8">
                     <Button
